@@ -1,6 +1,6 @@
-# Evaluation results: gemini:gemini-3.6-flash+gemini-3.5-flash-lite
+# Evaluation results: gemini:gemini-3.5-flash+gemini-3.5-flash-lite
 
-Run 2026-11-29 08:23 UTC on `northwind_annual_report_fy2025.pdf`, 25 cases, tables via tabledig (direct).
+Run 2026-11-29 08:28 UTC on `northwind_annual_report_fy2025.pdf`, 25 cases, tables via tabledig (direct).
 
 | Metric | Value |
 |---|---|
@@ -24,8 +24,8 @@ Run 2026-11-29 08:23 UTC on `northwind_annual_report_fy2025.pdf`, 25 cases, tabl
 
 | Case | Result | Answer | Missing |
 |---|---|---|---|
-| L1 | FAIL | ERROR: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try… | error |
-| L2 | FAIL | ERROR: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try… | error |
+| L1 | FAIL | ERROR: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}} | error |
+| L2 | FAIL | ERROR: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}} | error |
 | L3 | FAIL | ERROR: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}} | error |
 | L4 | FAIL | not run | error |
 | L5 | FAIL | not run | error |

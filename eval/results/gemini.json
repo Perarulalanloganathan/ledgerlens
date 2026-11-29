@@ -18,22 +18,22 @@
       "refusal": 0.0
     },
     "not_run": 25,
-    "llm": "gemini:gemini-3.6-flash+gemini-3.5-flash-lite",
+    "llm": "gemini:gemini-3.5-flash+gemini-3.5-flash-lite",
     "table_backend": "direct",
     "usage": {
       "calls": 3,
       "input_tokens": 1108,
-      "output_tokens": 466
+      "output_tokens": 441
     },
     "report": "northwind_annual_report_fy2025.pdf",
-    "run_at": "2026-11-29 08:23 UTC"
+    "run_at": "2026-11-29 08:28 UTC"
   },
   "cases": [
     {
       "id": "L1",
       "category": "lookup",
       "question": "What was total revenue in FY2025?",
-      "answer": "ERROR: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "answer": "ERROR: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
       "refused": false,
       "should_refuse": false,
       "correct": false,
@@ -53,7 +53,7 @@
       "id": "L2",
       "category": "lookup",
       "question": "What was the net profit for FY2025?",
-      "answer": "ERROR: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "answer": "ERROR: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
       "refused": false,
       "should_refuse": false,
       "correct": false,
