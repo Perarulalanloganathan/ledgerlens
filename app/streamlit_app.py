@@ -84,8 +84,19 @@ q = st.text_input("Question", key="q", placeholder="e.g. Why did attrition fall,
 if not q:
     st.stop()
 
+@st.cache_resource(show_spinner=False)
+def offline_agent(path: str) -> Agent:
+    return Agent(path, settings=Settings(llm="offline"))
+
+
 with st.spinner("Planning, reading tables, checking figures…"):
-    r = agent.ask(q)
+    try:
+        r = agent.ask(q)
+    except Exception as exc:  # free-tier quota or a model outage: keep the demo usable
+        reason = "daily free quota used up" if "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc) else "model unavailable"
+        st.info(f"Gemini is not answering right now ({reason}), so this answer comes from the offline mode. "
+                "The pipeline, table reading and verification are the same.")
+        r = offline_agent(str(pdf_path)).ask(q)
 
 if r.refused:
     badge = '<span class="badge no">Refused</span>'
