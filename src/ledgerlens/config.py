@@ -24,6 +24,10 @@ class Settings:
     top_k: int = field(default_factory=lambda: int(_env("LEDGERLENS_TOP_K", "4")))
     #: Answer attempts before the agent gives up and refuses.
     max_attempts: int = field(default_factory=lambda: int(_env("LEDGERLENS_MAX_ATTEMPTS", "2")))
+    #: Minimum seconds between Gemini calls. The free tier allows only a few requests per minute.
+    min_interval: float = field(default_factory=lambda: float(_env("LEDGERLENS_MIN_INTERVAL", "0")))
+    #: Timeout for a single Gemini request, in seconds.
+    request_timeout: float = field(default_factory=lambda: float(_env("LEDGERLENS_TIMEOUT", "60")))
 
     @property
     def api_key(self) -> str:

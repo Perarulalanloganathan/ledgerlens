@@ -104,7 +104,16 @@ def run(questions: str | Path, agent: Agent | None = None, out_dir: str | Path =
     spec = yaml.safe_load(questions.read_text())
     report = questions.parent / spec["report"]
     agent = agent or Agent(report)
-    scores = [score_case(c, agent.ask(c["question"])) for c in spec["cases"]]
+    scores = []
+    for i, c in enumerate(spec["cases"], 1):
+        try:
+            sc = score_case(c, agent.ask(c["question"]))
+        except Exception as exc:  # one failed call should not lose the whole run
+            sc = CaseScore(id=c["id"], category=c.get("category", ""), question=c["question"], answer=f"ERROR: {exc}"[:300],
+                           refused=False, should_refuse=bool(c.get("refuse")), correct=False, cited=[],
+                           expected_pages=c.get("pages", []), unsupported=[], attempts=0, seconds=0.0, missing=["error"])
+        scores.append(sc)
+        print(f"[{i}/{len(spec['cases'])}] {c['id']} {'pass' if sc.correct else 'FAIL'} ({sc.seconds}s)", flush=True)
     summary = summarize(scores)
     summary.update({"llm": agent.llm.name, "table_backend": agent.tables.backend, "usage": agent.llm.usage,
                     "report": spec["report"], "run_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")})

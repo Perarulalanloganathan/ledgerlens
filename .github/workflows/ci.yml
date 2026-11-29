@@ -35,9 +35,12 @@ jobs:
           python-version: "3.12"
       - run: pip install -e ".[dev]"
       - run: ledgerlens --llm gemini eval
+        timeout-minutes: 45
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LEDGERLENS_MIN_INTERVAL: "6"   # stay under free-tier requests-per-minute limits
       - uses: actions/upload-artifact@v4
         with:
           name: gemini-eval
           path: eval/results/gemini.*
+        if: always()

@@ -145,6 +145,8 @@ docker run -p 8501:8501 ledgerlens streamlit run app/streamlit_app.py --server.a
 | `LEDGERLENS_TABLE_BACKEND` | `direct` | `direct` or `mcp` |
 | `LEDGERLENS_TOP_K` | `4` | Passages passed to the answer step |
 | `LEDGERLENS_MAX_ATTEMPTS` | `2` | Answer attempts before refusing |
+| `LEDGERLENS_MIN_INTERVAL` | `0` | Seconds between Gemini calls (set about 6 on the free tier) |
+| `LEDGERLENS_TIMEOUT` | `60` | Timeout per Gemini request, in seconds |
 
 ## Project layout
 

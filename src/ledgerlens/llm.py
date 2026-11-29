@@ -33,14 +33,23 @@ def _loads(text: str) -> dict:
 
 
 class GeminiLLM:
-    def __init__(self, api_key: str, model: str, embed_model: str):
+    def __init__(self, api_key: str, model: str, embed_model: str, min_interval: float = 0.0, timeout: float = 60.0):
         from google import genai
+        from google.genai import types
 
         self.name = f"gemini:{model}"
         self.model = model
         self.embed_model = embed_model
-        self.client = genai.Client(api_key=api_key)
+        self.min_interval = min_interval
+        self._last = 0.0
+        self.client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=int(timeout * 1000)))
         self.usage = {"calls": 0, "input_tokens": 0, "output_tokens": 0}
+
+    def _pace(self) -> None:
+        wait = self.min_interval - (time.monotonic() - self._last)
+        if wait > 0:
+            time.sleep(wait)
+        self._last = time.monotonic()
 
     def _generate(self, system: str, prompt: str) -> dict:
         from google.genai import types
@@ -49,6 +58,7 @@ class GeminiLLM:
                                           response_mime_type="application/json")
         for attempt in range(4):
             try:
+                self._pace()
                 resp = self.client.models.generate_content(model=self.model, contents=prompt, config=cfg)
                 break
             except Exception as exc:  # free tier returns 429 / 503 under load
@@ -71,6 +81,7 @@ class GeminiLLM:
     def embed(self, texts: list[str]) -> list[list[float]] | None:
         out: list[list[float]] = []
         for i in range(0, len(texts), 50):
+            self._pace()
             resp = self.client.models.embed_content(model=self.embed_model, contents=texts[i:i + 50])
             out.extend(e.values for e in resp.embeddings)
         return out
@@ -232,5 +243,6 @@ def make_llm(settings) -> LLM:
     if settings.resolved_llm == "gemini":
         if not settings.api_key:
             raise RuntimeError("Set GEMINI_API_KEY to use the Gemini backend.")
-        return GeminiLLM(settings.api_key, settings.model, settings.embed_model)
+        return GeminiLLM(settings.api_key, settings.model, settings.embed_model,
+                         min_interval=settings.min_interval, timeout=settings.request_timeout)
     return OfflineLLM()
