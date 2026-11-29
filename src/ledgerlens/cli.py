@@ -19,6 +19,7 @@ def main(argv: list[str] | None = None) -> int:
     e = sub.add_parser("eval", help="run the evaluation set")
     e.add_argument("--questions", default="eval/questions.yaml")
     e.add_argument("--out", default="eval/results")
+    e.add_argument("--resume", action="store_true", help="keep completed cases from the previous run and do the rest")
     args = p.parse_args(argv)
 
     if args.llm:
@@ -38,11 +39,11 @@ def main(argv: list[str] | None = None) -> int:
             print(r.answer)
             print(f"\n[{status} · {r.llm} · {r.seconds}s]", file=sys.stderr)
         return 0
-    out = run(args.questions, out_dir=args.out)
+    out = run(args.questions, out_dir=args.out, resume=args.resume)
     s = out["summary"]
     print(f"{s['llm']}: accuracy {s['answer_accuracy']}% · citation precision {s['citation_precision']}% · "
           f"recall {s['citation_recall']}% · hallucination {s['hallucination_rate']}% · "
-          f"refusal {s['refusal_accuracy']}% · report in {args.out}/")
+          f"refusal {s['refusal_accuracy']}% · not run {s['not_run']} · report in {args.out}/")
     return 0
 
 

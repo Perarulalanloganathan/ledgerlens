@@ -99,13 +99,28 @@ def summarize(scores: list[CaseScore]) -> dict:
     }
 
 
-def run(questions: str | Path, agent: Agent | None = None, out_dir: str | Path = "eval/results") -> dict:
+def run(questions: str | Path, agent: Agent | None = None, out_dir: str | Path = "eval/results",
+        resume: bool = False) -> dict:
     questions = Path(questions)
     spec = yaml.safe_load(questions.read_text())
     report = questions.parent / spec["report"]
     agent = agent or Agent(report)
+    out = Path(out_dir)
+    tag = agent.llm.name.split(":")[0]
+    previous: dict[str, CaseScore] = {}
+    prev_file = out / f"{tag}.json"
+    if resume and prev_file.exists():
+        for d in json.loads(prev_file.read_text())["cases"]:
+            if d["missing"] != ["error"]:
+                previous[d["id"]] = CaseScore(**d)
+        print(f"Resuming: {len(previous)} completed cases kept from {prev_file}", flush=True)
     scores = []
+    fresh = 0
     for i, c in enumerate(spec["cases"], 1):
+        if c["id"] in previous:
+            scores.append(previous[c["id"]])
+            continue
+        fresh += 1
         try:
             sc = score_case(c, agent.ask(c["question"]))
         except Exception as exc:  # one failed call should not lose the whole run
@@ -113,18 +128,22 @@ def run(questions: str | Path, agent: Agent | None = None, out_dir: str | Path =
                            refused=False, should_refuse=bool(c.get("refuse")), correct=False, cited=[],
                            expected_pages=c.get("pages", []), unsupported=[], attempts=0, seconds=0.0, missing=["error"])
         scores.append(sc)
-        note = f" {sc.answer}" if sc.missing == ["error"] else ""
+        note = f" {sc.answer}" if sc.missing == ["error"] else (f" | {sc.answer[:200]} | missing: {', '.join(sc.missing)}" if not sc.correct else "")
         print(f"[{i}/{len(spec['cases'])}] {c['id']} {'pass' if sc.correct else 'FAIL'} ({sc.seconds}s){note}", flush=True)
-        errors = [x for x in scores if x.missing == ["error"]]
-        if len(scores) == 3 and len(errors) == 3:
-            raise SystemExit("Stopping: the first three cases all failed with API errors (see above). "
-                             "Check the key, the model name (LEDGERLENS_MODEL) and the quota.")
+        recent = scores[-3:]
+        if fresh >= 3 and all(x.missing == ["error"] for x in recent):
+            print("Stopping: three cases in a row failed with API errors (quota or model). "
+                  "Partial results are saved; re-run with --resume to continue.", flush=True)
+            scores += [CaseScore(id=x["id"], category=x.get("category", ""), question=x["question"], answer="not run",
+                                 refused=False, should_refuse=bool(x.get("refuse")), correct=False, cited=[],
+                                 expected_pages=x.get("pages", []), unsupported=[], attempts=0, seconds=0.0,
+                                 missing=["error"]) for x in spec["cases"][i:]]
+            break
     summary = summarize(scores)
+    summary["not_run"] = sum(1 for x in scores if x.missing == ["error"])
     summary.update({"llm": agent.llm.name, "table_backend": agent.tables.backend, "usage": agent.llm.usage,
                     "report": spec["report"], "run_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")})
-    out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    tag = agent.llm.name.split(":")[0]
     (out / f"{tag}.json").write_text(json.dumps({"summary": summary, "cases": [s.__dict__ for s in scores]}, indent=2))
     (out / f"{tag}.md").write_text(to_markdown(summary, scores))
     return {"summary": summary, "cases": scores}

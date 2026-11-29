@@ -33,12 +33,14 @@ def _loads(text: str) -> dict:
 
 
 class GeminiLLM:
-    def __init__(self, api_key: str, model: str, embed_model: str, min_interval: float = 0.0, timeout: float = 60.0):
+    def __init__(self, api_key: str, model: str, embed_model: str, min_interval: float = 0.0, timeout: float = 60.0,
+                 plan_model: str = ""):
         from google import genai
         from google.genai import types
 
-        self.name = f"gemini:{model}"
+        self.name = f"gemini:{model}" + (f"+{plan_model}" if plan_model and plan_model != model else "")
         self.model = model
+        self.plan_model = plan_model or model
         self.embed_model = embed_model
         self.min_interval = min_interval
         self._last = 0.0
@@ -53,7 +55,7 @@ class GeminiLLM:
             time.sleep(wait)
         self._last = time.monotonic()
 
-    def _generate(self, system: str, prompt: str) -> dict:
+    def _generate(self, system: str, prompt: str, model: str | None = None) -> dict:
         from google.genai import types
 
         cfg = types.GenerateContentConfig(system_instruction=system, temperature=0.0,
@@ -61,7 +63,7 @@ class GeminiLLM:
         for attempt in range(4):
             try:
                 self._pace()
-                resp = self.client.models.generate_content(model=self.model, contents=prompt, config=cfg)
+                resp = self.client.models.generate_content(model=model or self.model, contents=prompt, config=cfg)
                 break
             except Exception as exc:  # free tier returns 429 / 503 under load
                 if attempt == 3 or not re.search(r"429|503|RESOURCE_EXHAUSTED|UNAVAILABLE", str(exc)):
@@ -75,7 +77,7 @@ class GeminiLLM:
         return _loads(resp.text)
 
     def plan(self, question: str) -> dict:
-        return self._generate(PLAN_SYSTEM, f"QUESTION: {question}")
+        return self._generate(PLAN_SYSTEM, f"QUESTION: {question}", model=self.plan_model)
 
     def answer(self, question, records, computations, chunks, feedback=""):
         return self._generate(ANSWER_SYSTEM, answer_prompt(question, records, computations, chunks, feedback))
@@ -246,5 +248,6 @@ def make_llm(settings) -> LLM:
         if not settings.api_key:
             raise RuntimeError("Set GEMINI_API_KEY to use the Gemini backend.")
         return GeminiLLM(settings.api_key, settings.model, settings.embed_model,
-                         min_interval=settings.min_interval, timeout=settings.request_timeout)
+                         min_interval=settings.min_interval, timeout=settings.request_timeout,
+                         plan_model=settings.plan_model)
     return OfflineLLM()

@@ -35,8 +35,11 @@ jobs:
 
   gemini-eval:
     # Runs the real evaluation when a GEMINI_API_KEY secret exists and the run was started by hand.
+    # Free-tier quota is small, so the run resumes from the last committed results and commits its own.
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -48,13 +51,23 @@ jobs:
         run: python eval/probe_models.py
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      - run: ledgerlens --llm gemini eval
+      - run: ledgerlens --llm gemini eval --resume
         if: inputs.task != 'probe'
         timeout-minutes: 45
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           LEDGERLENS_MIN_INTERVAL: "6"   # stay under free-tier requests-per-minute limits
           LEDGERLENS_MODEL: ${{ inputs.model }}
+          LEDGERLENS_PLAN_MODEL: gemini-3.5-flash-lite   # separate free-tier quota for the planning step
+      - name: Commit results
+        if: always() && inputs.task != 'probe'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add eval/results/gemini.json eval/results/gemini.md 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "eval: update Gemini results [skip ci]"
+          git push
       - uses: actions/upload-artifact@v4
         with:
           name: gemini-eval

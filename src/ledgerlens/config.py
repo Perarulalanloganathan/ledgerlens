@@ -16,6 +16,8 @@ class Settings:
     llm: str = field(default_factory=lambda: _env("LEDGERLENS_LLM", "auto"))
     #: Generation model. Override if Google renames or retires it.
     model: str = field(default_factory=lambda: _env("LEDGERLENS_MODEL", "gemini-3.6-flash"))
+    #: Model for the planning step. Defaults to ``model``; a separate model spreads free-tier quota.
+    plan_model: str = field(default_factory=lambda: _env("LEDGERLENS_PLAN_MODEL", ""))
     #: Embedding model used for dense retrieval when the Gemini backend is active.
     embed_model: str = field(default_factory=lambda: _env("LEDGERLENS_EMBED_MODEL", "gemini-embedding-001"))
     #: How the agent reaches tabledig: "direct" (Python call) or "mcp" (stdio MCP server).

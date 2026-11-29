@@ -31,7 +31,8 @@ Evidence comes in three kinds:
 
 Rules:
 1. Every number you write must be copied from TABLE or COMPUTED or TEXT. Never estimate, round
-   differently, convert units, or do arithmetic yourself.
+   differently, convert units, or do arithmetic yourself. For TABLE values, write the number exactly as
+   given after "=" (standard format with a minus sign), not the "printed in the report" form.
 2. Put a page citation like [p.4] right after each claim. Cite only pages that appear in the evidence.
 3. State the unit and period the way the evidence states them (for example "USD thousands", "FY2025").
 4. If the evidence does not answer the question, set "refused" to true and say briefly what is missing.
@@ -48,7 +49,10 @@ def answer_prompt(question: str, records: list[dict], computations: list[dict], 
     if not found:
         lines.append("  (none)")
     for r in found:
-        lines.append(f"  - {r['attribute']} (row \"{r.get('matched_label')}\") = {r.get('raw_value') or r.get('value')} "
+        v = r.get("value")
+        shown = f"{v:,.0f}" if isinstance(v, (int, float)) and float(v).is_integer() else f"{v:,}"
+        printed = f" (printed in the report as {r.get('raw_value')})" if r.get("raw_value") and r.get("raw_value") != shown else ""
+        lines.append(f"  - {r['attribute']} (row \"{r.get('matched_label')}\") = {shown}{printed} "
                      f"| column {r.get('column')} | page {r.get('page')} | confidence {r.get('confidence')} | check {r.get('check')}")
     missing = sorted({r["attribute"] for r in records if r.get("status") != "found"})
     if missing:
