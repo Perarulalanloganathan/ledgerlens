@@ -6,6 +6,8 @@
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
+**Live demo:** https://ledgerlens-agent.streamlit.app
+
 ledgerlens is a LangGraph agent for financial documents. It combines retrieval over the report's text with
 exact table extraction by [tabledig](https://github.com/Perarulalanloganathan/tabledig) (called as a Python
 tool or through its MCP server), does all arithmetic in code, and verifies every figure and citation in the
