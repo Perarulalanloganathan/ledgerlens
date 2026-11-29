@@ -76,7 +76,7 @@ examples = ["How much did net profit grow from FY2024 to FY2025?", "What was the
             "Should I buy Northwind shares?"]
 if pdf_path == SAMPLE:
     cols = st.columns(len(examples))
-    for col, ex in zip(cols, examples):
+    for col, ex in zip(cols, examples, strict=False):
         if col.button(ex, use_container_width=True):
             st.session_state["q"] = ex
 
@@ -105,7 +105,7 @@ elif r.verified:
 else:
     badge = '<span class="badge bad">Unverified</span>'
 retries = sum(t["step"] == "answer" for t in r.trace) - 1
-extra = f'<span class="badge no">self-corrected</span>' if retries and not r.refused else ""
+extra = '<span class="badge no">self-corrected</span>' if retries and not r.refused else ""
 st.markdown(f"{badge}{extra}<span style='opacity:.7;font-size:.85rem'>{r.llm} · {r.seconds}s · "
             f"{r.usage.get('calls', 0)} LLM calls</span>", unsafe_allow_html=True)
 st.markdown(f"<div class='answer'>{r.answer}</div>", unsafe_allow_html=True)
