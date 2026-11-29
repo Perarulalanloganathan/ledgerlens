@@ -41,7 +41,10 @@ class Retriever:
 
     def _dense(self) -> list[list[float]] | None:
         if self._embed and self._vectors is None and self.chunks:
-            self._vectors = self._embed([c.text for c in self.chunks])
+            try:
+                self._vectors = self._embed([c.text for c in self.chunks])
+            except Exception:  # embedding model unavailable (quota, region, retired): keyword search only
+                self._embed = None
         return self._vectors
 
     def search(self, queries: Sequence[str], k: int = 4) -> list[tuple[Chunk, float]]:
@@ -51,7 +54,10 @@ class Retriever:
         fused: dict[int, float] = {}
         rrf = 60.0
         vectors = self._dense()
-        qvecs = self._embed(list(queries)) if vectors is not None and self._embed else None
+        try:
+            qvecs = self._embed(list(queries)) if vectors is not None and self._embed else None
+        except Exception:
+            qvecs = None
         for qi, q in enumerate(queries):
             if self._bm25 is not None:
                 scores = self._bm25.get_scores(tokenize(q))

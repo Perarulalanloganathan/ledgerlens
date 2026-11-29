@@ -82,7 +82,7 @@ ledgerlens --llm offline eval   # deterministic, no key needed
 
 | Run | Accuracy | Citation precision | Citation recall | Hallucination | Refusal |
 |---|---|---|---|---|---|
-| Gemini (`gemini-3.8-flash`) | _run `ledgerlens eval` with a key_ | | | | |
+| Gemini (`gemini-3.6-flash`) | _run `ledgerlens eval` with a key_ | | | | |
 | Offline stand-in | 100% | 100% | 100% | 0% | 100% |
 
 > **Read the offline row carefully.** Offline mode replaces the LLM with deterministic rules written
@@ -140,7 +140,7 @@ docker run -p 8501:8501 ledgerlens streamlit run app/streamlit_app.py --server.a
 |---|---|---|
 | `GEMINI_API_KEY` | | Enables the Gemini backend |
 | `LEDGERLENS_LLM` | `auto` | `gemini`, `offline`, or `auto` (Gemini if a key is set) |
-| `LEDGERLENS_MODEL` | `gemini-3.8-flash` | Generation model; change if Google renames it |
+| `LEDGERLENS_MODEL` | `gemini-3.6-flash` | Generation model; change if Google renames it |
 | `LEDGERLENS_EMBED_MODEL` | `gemini-embedding-001` | Embedding model for dense retrieval |
 | `LEDGERLENS_TABLE_BACKEND` | `direct` | `direct` or `mcp` |
 | `LEDGERLENS_TOP_K` | `4` | Passages passed to the answer step |

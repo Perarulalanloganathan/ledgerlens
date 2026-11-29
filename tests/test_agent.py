@@ -167,7 +167,7 @@ def test_gemini_backend_with_mocked_client():
 
     from ledgerlens.llm import GeminiLLM
 
-    llm = GeminiLLM("fake-key", "gemini-3.8-flash", "gemini-embedding-001")
+    llm = GeminiLLM("fake-key", "gemini-3.6-flash", "gemini-embedding-001")
     plan = {"question_type": "numeric", "metrics": [{"name": "Net profit", "aliases": [], "period": "latest"}],
             "computations": [], "search_queries": []}
 
@@ -182,3 +182,11 @@ def test_gemini_backend_with_mocked_client():
     r = Agent(REPORT, settings=Settings(llm="gemini"), llm=llm).ask("What was net profit?")
     assert r.verified and r.usage == {"calls": 2, "input_tokens": 380, "output_tokens": 60}
     assert len(llm.embed(["x"] * 120)) == 120
+
+
+def test_retrieval_falls_back_to_keywords_when_embeddings_fail():
+    def broken(texts):
+        raise RuntimeError("429 quota")
+
+    hits = Retriever(load_pdf(REPORT), embed=broken).search(["why did cloud services revenue increase"], k=3)
+    assert any("migrations" in c.text for c, _ in hits)

@@ -42,7 +42,9 @@ class GeminiLLM:
         self.embed_model = embed_model
         self.min_interval = min_interval
         self._last = 0.0
-        self.client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=int(timeout * 1000)))
+        # One attempt per request inside the SDK; ledgerlens does its own short, visible retries.
+        self.client = genai.Client(api_key=api_key, http_options=types.HttpOptions(
+            timeout=int(timeout * 1000), retry_options=types.HttpRetryOptions(attempts=1)))
         self.usage = {"calls": 0, "input_tokens": 0, "output_tokens": 0}
 
     def _pace(self) -> None:
