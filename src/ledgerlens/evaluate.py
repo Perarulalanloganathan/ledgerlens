@@ -113,7 +113,12 @@ def run(questions: str | Path, agent: Agent | None = None, out_dir: str | Path =
                            refused=False, should_refuse=bool(c.get("refuse")), correct=False, cited=[],
                            expected_pages=c.get("pages", []), unsupported=[], attempts=0, seconds=0.0, missing=["error"])
         scores.append(sc)
-        print(f"[{i}/{len(spec['cases'])}] {c['id']} {'pass' if sc.correct else 'FAIL'} ({sc.seconds}s)", flush=True)
+        note = f" {sc.answer}" if sc.missing == ["error"] else ""
+        print(f"[{i}/{len(spec['cases'])}] {c['id']} {'pass' if sc.correct else 'FAIL'} ({sc.seconds}s){note}", flush=True)
+        errors = [x for x in scores if x.missing == ["error"]]
+        if len(scores) == 3 and len(errors) == 3:
+            raise SystemExit("Stopping: the first three cases all failed with API errors (see above). "
+                             "Check the key, the model name (LEDGERLENS_MODEL) and the quota.")
     summary = summarize(scores)
     summary.update({"llm": agent.llm.name, "table_backend": agent.tables.backend, "usage": agent.llm.usage,
                     "report": spec["report"], "run_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")})
