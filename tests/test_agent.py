@@ -167,7 +167,7 @@ def test_gemini_backend_with_mocked_client():
 
     from ledgerlens.llm import GeminiLLM
 
-    llm = GeminiLLM("fake-key", "gemini-2.5-flash", "gemini-embedding-001")
+    llm = GeminiLLM("fake-key", "gemini-3.8-flash", "gemini-embedding-001")
     plan = {"question_type": "numeric", "metrics": [{"name": "Net profit", "aliases": [], "period": "latest"}],
             "computations": [], "search_queries": []}
 
