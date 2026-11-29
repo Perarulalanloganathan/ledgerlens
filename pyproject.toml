@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ledgerlens"
+version = "0.1.0"
+description = "A LangGraph agent that answers questions about annual reports with cited, verified figures."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Perarulalan L" }]
+requires-python = ">=3.10"
+dependencies = [
+  "langgraph>=0.2",
+  "google-genai>=1.0",
+  "tabledig[mcp]>=1.0",
+  "pdfplumber>=0.11",
+  "rank-bm25>=0.2.2",
+  "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9"]
+demo = ["streamlit>=1.35"]
+dev = ["pytest>=8", "reportlab>=4", "ruff>=0.5", "httpx>=0.27"]
+
+[project.scripts]
+ledgerlens = "ledgerlens.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "I"]
+ignore = ["B008", "E501", "E731"]  # FastAPI File()/Form() defaults; long prompt strings; small lambdas

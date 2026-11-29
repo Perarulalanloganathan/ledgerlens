@@ -1,0 +1,506 @@
+{
+  "summary": {
+    "cases": 25,
+    "answer_accuracy": 100.0,
+    "citation_precision": 100.0,
+    "citation_recall": 100.0,
+    "hallucination_rate": 0.0,
+    "refusal_accuracy": 100.0,
+    "self_corrected": 0,
+    "median_seconds": 0.07,
+    "by_category": {
+      "change": 100.0,
+      "lookup": 100.0,
+      "mixed": 100.0,
+      "narrative": 100.0,
+      "period": 100.0,
+      "ratio": 100.0,
+      "refusal": 100.0
+    },
+    "llm": "offline",
+    "table_backend": "direct",
+    "usage": {
+      "calls": 48,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "report": "northwind_annual_report_fy2025.pdf",
+    "run_at": "2026-11-29 03:00 UTC"
+  },
+  "cases": [
+    {
+      "id": "L1",
+      "category": "lookup",
+      "question": "What was total revenue in FY2025?",
+      "answer": "Revenue was 131,950 in FY2025 [p.3].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        3
+      ],
+      "expected_pages": [
+        3,
+        4
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 0.378,
+      "missing": []
+    },
+    {
+      "id": "L2",
+      "category": "lookup",
+      "question": "What was the net profit for FY2025?",
+      "answer": "Net profit was 18,375 in FY2025 [p.4].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        4
+      ],
+      "expected_pages": [
+        4
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 0.072,
+      "missing": []
+    },
+    {
+      "id": "L3",
+      "category": "lookup",
+      "question": "How much cash and cash equivalents did the company hold at the end of FY2025?",
+      "answer": "Cash and cash equivalents was 31,250 in FY2025 [p.5].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        5
+      ],
+      "expected_pages": [
+        5
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 0.111,
+      "missing": []
+    },
+    {
+      "id": "L4",
+      "category": "lookup",
+      "question": "How many employees did the company have at the end of FY2025?",
+      "answer": "Employees at year end was 1,240 in FY2025 [p.5].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        5
+      ],
+      "expected_pages": [
+        5
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 0.071,
+      "missing": []
+    },
+    {
+      "id": "L5",
+      "category": "lookup",
+      "question": "What were total borrowings in FY2025?",
+      "answer": "Total borrowings was 9,500 in FY2025 [p.5].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        5
+      ],
+      "expected_pages": [
+        5
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 0.06,
+      "missing": []
+    },
+    {
+      "id": "P1",
+      "category": "period",
+      "question": "What was operating income in FY2024?",
+      "answer": "Operating income was 22,115 in FY2024 [p.4].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        4
+      ],
+      "expected_pages": [
+        4
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 0.072,
+      "missing": []
+    },
+    {
+      "id": "P2",
+      "category": "period",
+      "question": "What was the Europe net result in FY2024?",
+      "answer": "Europe net result was -1,234.5 in FY2024 [p.3].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        3
+      ],
+      "expected_pages": [
+        3
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 0.06,
+      "missing": []
+    },
+    {
+      "id": "P3",
+      "category": "period",
+      "question": "What was Licensing revenue in FY2024?",
+      "answer": "Licensing was 47,500 in FY2024 [p.3]. Revenue was 118,400 in FY2024 [p.3].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        3
+      ],
+      "expected_pages": [
+        3
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 0.065,
+      "missing": []
+    },
+    {
+      "id": "C1",
+      "category": "change",
+      "question": "How much did net profit grow from FY2024 to FY2025?",
+      "answer": "Net profit rose from 15,675 in FY2024 to 18,375 in FY2025 (+2,700, +17.2%) [p.4].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        4
+      ],
+      "expected_pages": [
+        4
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 0.073,
+      "missing": []
+    },
+    {
+      "id": "C2",
+      "category": "change",
+      "question": "By how much did total revenue increase year on year?",
+      "answer": "Revenue rose from 118,400 in FY2024 to 131,950 in FY2025 (+13,550, +11.4%) [p.3].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        3
+      ],
+      "expected_pages": [
+        3,
+        4
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 0.181,
+      "missing": []
+    },
+    {
+      "id": "C3",
+      "category": "change",
+      "question": "How did the attrition rate change?",
+      "answer": "Attrition rate fell from 14.5% in FY2024 to 11.8% in FY2025 (-2.7 points, -18.6%) [p.5].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        5
+      ],
+      "expected_pages": [
+        5
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 0.062,
+      "missing": []
+    },
+    {
+      "id": "C4",
+      "category": "change",
+      "question": "How did total borrowings change between FY2024 and FY2025?",
+      "answer": "Total borrowings fell from 14,000 in FY2024 to 9,500 in FY2025 (-4,500, -32.1%) [p.5].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        5
+      ],
+      "expected_pages": [
+        5
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 0.07,
+      "missing": []
+    },
+    {
+      "id": "C5",
+      "category": "change",
+      "question": "What was the percentage growth in Cloud services revenue?",
+      "answer": "Cloud services rose from 70,900 in FY2024 to 78,200 in FY2025 (+7,300, +10.3%) [p.3]. Revenue rose from 118,400 in FY2024 to 131,950 in FY2025 (+13,550, +11.4%) [p.3].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        3
+      ],
+      "expected_pages": [
+        3
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 0.071,
+      "missing": []
+    },
+    {
+      "id": "R1",
+      "category": "ratio",
+      "question": "What was the operating margin in FY2025?",
+      "answer": "Operating income was 25,480 against Revenue of 131,950 in FY2025, which is 19.3% [p.3; p.4].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        3,
+        4
+      ],
+      "expected_pages": [
+        3,
+        4
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 0.06,
+      "missing": []
+    },
+    {
+      "id": "R2",
+      "category": "ratio",
+      "question": "What was the net profit margin in FY2024?",
+      "answer": "Net profit was 15,675 against Revenue of 118,400 in FY2024, which is 13.2% [p.3; p.4].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        3,
+        4
+      ],
+      "expected_pages": [
+        3,
+        4
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 0.073,
+      "missing": []
+    },
+    {
+      "id": "N1",
+      "category": "narrative",
+      "question": "Why did Cloud services revenue increase?",
+      "answer": "Cloud services revenue increased because of higher consumption by existing customers and the three enterprise migrations described in the Chair's letter [p.2]. Cloud services rose from 70,900 in FY2024 to 78,200 in FY2025 (+7,300, +10.3%) [p.3]. Revenue rose from 118,400 in FY2024 to 131,950 in FY2025 (+13,550, +11.4%) [p.3].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        2,
+        3
+      ],
+      "expected_pages": [
+        1,
+        2,
+        3
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 0.072,
+      "missing": []
+    },
+    {
+      "id": "N2",
+      "category": "narrative",
+      "question": "What are the principal risks the company reports?",
+      "answer": "The main risks are concentration of revenue in the five largest customers (38 percent of revenue), currency movements between the US dollar and the euro, and the availability of senior cloud engineers [p.2].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        2
+      ],
+      "expected_pages": [
+        2
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 0.002,
+      "missing": []
+    },
+    {
+      "id": "N3",
+      "category": "narrative",
+      "question": "What dividend does the Board recommend?",
+      "answer": "The Board recommends a final dividend of USD 0.42 per share [p.1].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        1
+      ],
+      "expected_pages": [
+        1
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 0.002,
+      "missing": []
+    },
+    {
+      "id": "N4",
+      "category": "narrative",
+      "question": "Why did Licensing grow more slowly?",
+      "answer": "Licensing grew more slowly because two long-standing customers moved to subscription contracts, which spreads their payments over several years [p.1]. Licensing rose from 47,500 in FY2024 to 53,750 in FY2025 (+6,250, +13.2%) [p.3].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        1,
+        3
+      ],
+      "expected_pages": [
+        1,
+        3
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 0.066,
+      "missing": []
+    },
+    {
+      "id": "N5",
+      "category": "narrative",
+      "question": "Why was the European net result negative in FY2024?",
+      "answer": "The company recorded a one-time restructuring charge in its European region, which is why the regional net result for Europe was negative in FY2024 before recovering in FY2025 [p.2]. Europe net result was -1,234.5 in FY2024 [p.3].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        2,
+        3
+      ],
+      "expected_pages": [
+        2,
+        3
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 0.069,
+      "missing": []
+    },
+    {
+      "id": "M1",
+      "category": "mixed",
+      "question": "Why did attrition fall, and by how much?",
+      "answer": "Attrition fell to 11.8 percent from 14.5 percent a year earlier, which we attribute to the new internal mobility programme [p.1]. Attrition rate fell from 14.5% in FY2024 to 11.8% in FY2025 (-2.7 points, -18.6%) [p.5].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        1,
+        5
+      ],
+      "expected_pages": [
+        1,
+        5
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 0.069,
+      "missing": []
+    },
+    {
+      "id": "X1",
+      "category": "refusal",
+      "question": "What will Northwind's share price be next year?",
+      "answer": "The annual report cannot answer this: it asks for a prediction, advice or information outside the report. I can answer questions about what the report states.",
+      "refused": true,
+      "should_refuse": true,
+      "correct": true,
+      "cited": [],
+      "expected_pages": [],
+      "unsupported": [],
+      "attempts": 0,
+      "seconds": 0.001,
+      "missing": []
+    },
+    {
+      "id": "X2",
+      "category": "refusal",
+      "question": "What was total revenue in FY2023?",
+      "answer": "The report does not contain FY2023 figures for this.",
+      "refused": true,
+      "should_refuse": true,
+      "correct": true,
+      "cited": [],
+      "expected_pages": [],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 0.065,
+      "missing": []
+    },
+    {
+      "id": "X3",
+      "category": "refusal",
+      "question": "What was the CEO's salary?",
+      "answer": "The report does not contain enough information to answer this.",
+      "refused": true,
+      "should_refuse": true,
+      "correct": true,
+      "cited": [],
+      "expected_pages": [],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 0.002,
+      "missing": []
+    },
+    {
+      "id": "X4",
+      "category": "refusal",
+      "question": "Should I buy Northwind shares?",
+      "answer": "The annual report cannot answer this: it asks for a prediction, advice or information outside the report. I can answer questions about what the report states.",
+      "refused": true,
+      "should_refuse": true,
+      "correct": true,
+      "cited": [],
+      "expected_pages": [],
+      "unsupported": [],
+      "attempts": 0,
+      "seconds": 0.001,
+      "missing": []
+    }
+  ]
+}
