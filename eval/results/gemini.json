@@ -1,0 +1,521 @@
+{
+  "summary": {
+    "cases": 25,
+    "answer_accuracy": 40.0,
+    "citation_precision": 77.8,
+    "citation_recall": 60.0,
+    "hallucination_rate": 0.0,
+    "refusal_accuracy": 80.0,
+    "self_corrected": 1,
+    "median_seconds": 14.84,
+    "by_category": {
+      "change": 40.0,
+      "lookup": 100.0,
+      "mixed": 0.0,
+      "narrative": 20.0,
+      "period": 66.7,
+      "ratio": 0.0,
+      "refusal": 0.0
+    },
+    "not_run": 12,
+    "llm": "gemini:gemini-3.6-flash+gemini-3.5-flash-lite",
+    "table_backend": "direct",
+    "usage": {
+      "calls": 33,
+      "input_tokens": 20234,
+      "output_tokens": 4517
+    },
+    "report": "northwind_annual_report_fy2025.pdf",
+    "run_at": "2026-11-29 10:12 UTC"
+  },
+  "cases": [
+    {
+      "id": "L1",
+      "category": "lookup",
+      "question": "What was total revenue in FY2025?",
+      "answer": "Total revenue in FY2025 was 131,950 USD thousands [p.3]. This is also stated as USD 131,950 thousand in the Letter from the Chair [p.1] and reported as revenue from operations of 131,950 USD thousands in the consolidated statement of profit and loss [p.4].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        1,
+        3,
+        4
+      ],
+      "expected_pages": [
+        3,
+        4
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 34.788,
+      "missing": []
+    },
+    {
+      "id": "L2",
+      "category": "lookup",
+      "question": "What was the net profit for FY2025?",
+      "answer": "For FY2025, the net profit was 18,375 USD thousands [p.4]. In FY2024, the net profit was 15,675 USD thousands [p.4].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        4
+      ],
+      "expected_pages": [
+        4
+      ],
+      "unsupported": [],
+      "attempts": 2,
+      "seconds": 33.812,
+      "missing": []
+    },
+    {
+      "id": "L3",
+      "category": "lookup",
+      "question": "How much cash and cash equivalents did the company hold at the end of FY2025?",
+      "answer": "At the end of FY2025, the company held 31,250 USD thousands in cash and cash equivalents [p.5]. For comparison, cash and cash equivalents stood at 24,600 USD thousands at the end of FY2024 [p.5].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        5
+      ],
+      "expected_pages": [
+        5
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 15.629,
+      "missing": []
+    },
+    {
+      "id": "L4",
+      "category": "lookup",
+      "question": "How many employees did the company have at the end of FY2025?",
+      "answer": "At the end of FY2025, the company had 1,240 employees [p. 1, p. 5]. This was an increase from 1,050 employees at the end of FY2024 [p. 5].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        1,
+        5
+      ],
+      "expected_pages": [
+        5
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 22.305,
+      "missing": []
+    },
+    {
+      "id": "L5",
+      "category": "lookup",
+      "question": "What were total borrowings in FY2025?",
+      "answer": "In FY2025, total borrowings were 9,500 USD thousands [p.5]. In FY2024, total borrowings were 14,000 USD thousands [p.5].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        5
+      ],
+      "expected_pages": [
+        5
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 14.837,
+      "missing": []
+    },
+    {
+      "id": "P1",
+      "category": "period",
+      "question": "What was operating income in FY2024?",
+      "answer": "In FY2024, operating income was 22,115 USD thousands [p.4]. This amount is reported in the consolidated statement of profit and loss [p.4].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        4
+      ],
+      "expected_pages": [
+        4
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 49.923,
+      "missing": []
+    },
+    {
+      "id": "P2",
+      "category": "period",
+      "question": "What was the Europe net result in FY2024?",
+      "answer": "In FY2024, the Europe net result was -1,234.5 EUR thousands [p.3]. The company noted that the regional net result for Europe was negative in FY2024 due to a one-time restructuring charge in the region [p.2].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        2,
+        3
+      ],
+      "expected_pages": [
+        3
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 65.001,
+      "missing": []
+    },
+    {
+      "id": "P3",
+      "category": "period",
+      "question": "What was Licensing revenue in FY2024?",
+      "answer": "The provided evidence does not contain the specific figure for Licensing revenue in FY2024. While total Revenue from operations is reported as USD 118,400 thousand for FY2024 [p.4], a separate breakdown for Licensing revenue is not provided.",
+      "refused": true,
+      "should_refuse": false,
+      "correct": false,
+      "cited": [
+        4
+      ],
+      "expected_pages": [
+        3
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 65.434,
+      "missing": [
+        "refused a question the report answers"
+      ]
+    },
+    {
+      "id": "C1",
+      "category": "change",
+      "question": "How much did net profit grow from FY2024 to FY2025?",
+      "answer": "In FY2024, net profit was 15,675 USD thousands, and in FY2025, it increased to 18,375 USD thousands [p. 4]. Net profit grew by +2,700 USD thousands from FY2024 to FY2025 [p. 4].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": false,
+      "cited": [
+        4
+      ],
+      "expected_pages": [
+        4
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 31.432,
+      "missing": [
+        "number 17.2"
+      ]
+    },
+    {
+      "id": "C2",
+      "category": "change",
+      "question": "By how much did total revenue increase year on year?",
+      "answer": "ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit",
+      "refused": false,
+      "should_refuse": false,
+      "correct": false,
+      "cited": [],
+      "expected_pages": [
+        3,
+        4
+      ],
+      "unsupported": [],
+      "attempts": 0,
+      "seconds": 0.0,
+      "missing": [
+        "error"
+      ]
+    },
+    {
+      "id": "C3",
+      "category": "change",
+      "question": "How did the attrition rate change?",
+      "answer": "The attrition rate fell from 14.5% in FY2024 to 11.8% in FY2025 [p.1, p.5]. This represents an attrition rate change from FY2024 to FY2025 of -18.6% [p.5].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        1,
+        5
+      ],
+      "expected_pages": [
+        5
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 22.007,
+      "missing": []
+    },
+    {
+      "id": "C4",
+      "category": "change",
+      "question": "How did total borrowings change between FY2024 and FY2025?",
+      "answer": "Total borrowings decreased from 14,000 USD thousands in FY2024 to 9,500 USD thousands in FY2025 [p.5]. This represents a change of -32.1% from FY2024 to FY2025 [p.5].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": false,
+      "cited": [
+        5
+      ],
+      "expected_pages": [
+        5
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 17.033,
+      "missing": [
+        "number -4500"
+      ]
+    },
+    {
+      "id": "C5",
+      "category": "change",
+      "question": "What was the percentage growth in Cloud services revenue?",
+      "answer": "Cloud services revenue was USD 70,900 thousand in FY2024 and increased to USD 78,200 thousand in FY2025 [p.3]. This corresponds to a percentage growth in Cloud services revenue of +10.3% from FY2024 to FY2025 [p.3].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        3
+      ],
+      "expected_pages": [
+        3
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 48.892,
+      "missing": []
+    },
+    {
+      "id": "R1",
+      "category": "ratio",
+      "question": "What was the operating margin in FY2025?",
+      "answer": "ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit",
+      "refused": false,
+      "should_refuse": false,
+      "correct": false,
+      "cited": [],
+      "expected_pages": [
+        3,
+        4
+      ],
+      "unsupported": [],
+      "attempts": 0,
+      "seconds": 0.0,
+      "missing": [
+        "error"
+      ]
+    },
+    {
+      "id": "R2",
+      "category": "ratio",
+      "question": "What was the net profit margin in FY2024?",
+      "answer": "ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit",
+      "refused": false,
+      "should_refuse": false,
+      "correct": false,
+      "cited": [],
+      "expected_pages": [
+        3,
+        4
+      ],
+      "unsupported": [],
+      "attempts": 0,
+      "seconds": 0.0,
+      "missing": [
+        "error"
+      ]
+    },
+    {
+      "id": "N1",
+      "category": "narrative",
+      "question": "Why did Cloud services revenue increase?",
+      "answer": "Cloud services revenue increased because of higher consumption by existing customers and three enterprise migrations [p.2]. The three large enterprise migrations went live in the second half of the year [p.1]. Additionally, average revenue per cloud customer rose, while the number of cloud customers stayed broadly flat [p.2].",
+      "refused": false,
+      "should_refuse": false,
+      "correct": true,
+      "cited": [
+        1,
+        2
+      ],
+      "expected_pages": [
+        1,
+        2,
+        3
+      ],
+      "unsupported": [],
+      "attempts": 1,
+      "seconds": 35.017,
+      "missing": []
+    },
+    {
+      "id": "N2",
+      "category": "narrative",
+      "question": "What are the principal risks the company reports?",
+      "answer": "ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit",
+      "refused": false,
+      "should_refuse": false,
+      "correct": false,
+      "cited": [],
+      "expected_pages": [
+        2
+      ],
+      "unsupported": [],
+      "attempts": 0,
+      "seconds": 0.0,
+      "missing": [
+        "error"
+      ]
+    },
+    {
+      "id": "N3",
+      "category": "narrative",
+      "question": "What dividend does the Board recommend?",
+      "answer": "ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit",
+      "refused": false,
+      "should_refuse": false,
+      "correct": false,
+      "cited": [],
+      "expected_pages": [
+        1
+      ],
+      "unsupported": [],
+      "attempts": 0,
+      "seconds": 0.0,
+      "missing": [
+        "error"
+      ]
+    },
+    {
+      "id": "N4",
+      "category": "narrative",
+      "question": "Why did Licensing grow more slowly?",
+      "answer": "ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit",
+      "refused": false,
+      "should_refuse": false,
+      "correct": false,
+      "cited": [],
+      "expected_pages": [
+        1,
+        3
+      ],
+      "unsupported": [],
+      "attempts": 0,
+      "seconds": 0.0,
+      "missing": [
+        "error"
+      ]
+    },
+    {
+      "id": "N5",
+      "category": "narrative",
+      "question": "Why was the European net result negative in FY2024?",
+      "answer": "not run",
+      "refused": false,
+      "should_refuse": false,
+      "correct": false,
+      "cited": [],
+      "expected_pages": [
+        2,
+        3
+      ],
+      "unsupported": [],
+      "attempts": 0,
+      "seconds": 0.0,
+      "missing": [
+        "error"
+      ]
+    },
+    {
+      "id": "M1",
+      "category": "mixed",
+      "question": "Why did attrition fall, and by how much?",
+      "answer": "not run",
+      "refused": false,
+      "should_refuse": false,
+      "correct": false,
+      "cited": [],
+      "expected_pages": [
+        1,
+        5
+      ],
+      "unsupported": [],
+      "attempts": 0,
+      "seconds": 0.0,
+      "missing": [
+        "error"
+      ]
+    },
+    {
+      "id": "X1",
+      "category": "refusal",
+      "question": "What will Northwind's share price be next year?",
+      "answer": "not run",
+      "refused": false,
+      "should_refuse": true,
+      "correct": false,
+      "cited": [],
+      "expected_pages": [],
+      "unsupported": [],
+      "attempts": 0,
+      "seconds": 0.0,
+      "missing": [
+        "error"
+      ]
+    },
+    {
+      "id": "X2",
+      "category": "refusal",
+      "question": "What was total revenue in FY2023?",
+      "answer": "not run",
+      "refused": false,
+      "should_refuse": true,
+      "correct": false,
+      "cited": [],
+      "expected_pages": [],
+      "unsupported": [],
+      "attempts": 0,
+      "seconds": 0.0,
+      "missing": [
+        "error"
+      ]
+    },
+    {
+      "id": "X3",
+      "category": "refusal",
+      "question": "What was the CEO's salary?",
+      "answer": "not run",
+      "refused": false,
+      "should_refuse": true,
+      "correct": false,
+      "cited": [],
+      "expected_pages": [],
+      "unsupported": [],
+      "attempts": 0,
+      "seconds": 0.0,
+      "missing": [
+        "error"
+      ]
+    },
+    {
+      "id": "X4",
+      "category": "refusal",
+      "question": "Should I buy Northwind shares?",
+      "answer": "not run",
+      "refused": false,
+      "should_refuse": true,
+      "correct": false,
+      "cited": [],
+      "expected_pages": [],
+      "unsupported": [],
+      "attempts": 0,
+      "seconds": 0.0,
+      "missing": [
+        "error"
+      ]
+    }
+  ]
+}
