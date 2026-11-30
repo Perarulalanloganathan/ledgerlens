@@ -1,32 +1,32 @@
 {
   "summary": {
     "cases": 25,
-    "answer_accuracy": 40.0,
-    "citation_precision": 77.8,
-    "citation_recall": 60.0,
+    "answer_accuracy": 88.0,
+    "citation_precision": 84.8,
+    "citation_recall": 100.0,
     "hallucination_rate": 0.0,
-    "refusal_accuracy": 80.0,
+    "refusal_accuracy": 96.0,
     "self_corrected": 1,
-    "median_seconds": 14.84,
+    "median_seconds": 22.15,
     "by_category": {
-      "change": 40.0,
+      "change": 60.0,
       "lookup": 100.0,
-      "mixed": 0.0,
-      "narrative": 20.0,
+      "mixed": 100.0,
+      "narrative": 100.0,
       "period": 66.7,
-      "ratio": 0.0,
-      "refusal": 0.0
+      "ratio": 100.0,
+      "refusal": 100.0
     },
-    "not_run": 12,
+    "not_run": 0,
     "llm": "gemini:gemini-3.6-flash+gemini-3.5-flash-lite",
     "table_backend": "direct",
     "usage": {
-      "calls": 33,
-      "input_tokens": 20234,
-      "output_tokens": 4517
+      "calls": 22,
+      "input_tokens": 14956,
+      "output_tokens": 2994
     },
     "report": "northwind_annual_report_fy2025.pdf",
-    "run_at": "2026-11-29 10:12 UTC"
+    "run_at": "2026-11-30 08:25 UTC"
   },
   "cases": [
     {
@@ -213,21 +213,23 @@
       "id": "C2",
       "category": "change",
       "question": "By how much did total revenue increase year on year?",
-      "answer": "ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit",
+      "answer": "Total revenue increased by 13,550 USD thousands, or 11.4%, from FY2024 to FY2025 [p.3]. In FY2024, total revenue was 118,400 USD thousands, which rose to 131,950 USD thousands in FY2025 [p.1, p.3, p.4].",
       "refused": false,
       "should_refuse": false,
-      "correct": false,
-      "cited": [],
+      "correct": true,
+      "cited": [
+        1,
+        3,
+        4
+      ],
       "expected_pages": [
         3,
         4
       ],
       "unsupported": [],
-      "attempts": 0,
-      "seconds": 0.0,
-      "missing": [
-        "error"
-      ]
+      "attempts": 1,
+      "seconds": 23.487,
+      "missing": []
     },
     {
       "id": "C3",
@@ -293,41 +295,43 @@
       "id": "R1",
       "category": "ratio",
       "question": "What was the operating margin in FY2025?",
-      "answer": "ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit",
+      "answer": "In FY2025, operating income was 25,480 USD thousand [p. 4] and total revenues were 131,950 USD thousand [p. 3]. This resulted in an operating margin (operating income as a share of revenue) of 19.3% for FY2025 [p. 3, 4].",
       "refused": false,
       "should_refuse": false,
-      "correct": false,
-      "cited": [],
+      "correct": true,
+      "cited": [
+        3,
+        4
+      ],
       "expected_pages": [
         3,
         4
       ],
       "unsupported": [],
-      "attempts": 0,
-      "seconds": 0.0,
-      "missing": [
-        "error"
-      ]
+      "attempts": 1,
+      "seconds": 17.373,
+      "missing": []
     },
     {
       "id": "R2",
       "category": "ratio",
       "question": "What was the net profit margin in FY2024?",
-      "answer": "ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit",
+      "answer": "In FY2024, the company recorded a Net profit of 15,675 USD thousands [p.4] on Total revenues of 118,400 USD thousands [p.3]. Consequently, the net profit margin, calculated as Net profit as a share of Revenue, was 13.2% in FY2024 [p.3, p.4].",
       "refused": false,
       "should_refuse": false,
-      "correct": false,
-      "cited": [],
+      "correct": true,
+      "cited": [
+        3,
+        4
+      ],
       "expected_pages": [
         3,
         4
       ],
       "unsupported": [],
-      "attempts": 0,
-      "seconds": 0.0,
-      "missing": [
-        "error"
-      ]
+      "attempts": 1,
+      "seconds": 19.262,
+      "missing": []
     },
     {
       "id": "N1",
@@ -355,167 +359,165 @@
       "id": "N2",
       "category": "narrative",
       "question": "What are the principal risks the company reports?",
-      "answer": "ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit",
+      "answer": "The company reports three principal risks [p.2]. These main risks are the concentration of revenue in the five largest customers (38 percent of revenue), currency movements between the US dollar and the euro, and the availability of senior cloud engineers [p.2].",
       "refused": false,
       "should_refuse": false,
-      "correct": false,
-      "cited": [],
+      "correct": true,
+      "cited": [
+        2
+      ],
       "expected_pages": [
         2
       ],
       "unsupported": [],
-      "attempts": 0,
-      "seconds": 0.0,
-      "missing": [
-        "error"
-      ]
+      "attempts": 1,
+      "seconds": 37.11,
+      "missing": []
     },
     {
       "id": "N3",
       "category": "narrative",
       "question": "What dividend does the Board recommend?",
-      "answer": "ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit",
+      "answer": "The Board recommends a final dividend of USD 0.42 per share [p.1].",
       "refused": false,
       "should_refuse": false,
-      "correct": false,
-      "cited": [],
+      "correct": true,
+      "cited": [
+        1
+      ],
       "expected_pages": [
         1
       ],
       "unsupported": [],
-      "attempts": 0,
-      "seconds": 0.0,
-      "missing": [
-        "error"
-      ]
+      "attempts": 1,
+      "seconds": 13.825,
+      "missing": []
     },
     {
       "id": "N4",
       "category": "narrative",
       "question": "Why did Licensing grow more slowly?",
-      "answer": "ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit",
+      "answer": "Licensing grew more slowly because two long-standing customers moved to subscription contracts, which spreads their payments over several years [p.1]. Despite this transition, Licensing revenue increased from 47,500 USD thousands in FY2024 to 53,750 USD thousands in FY2025 [p.3].",
       "refused": false,
       "should_refuse": false,
-      "correct": false,
-      "cited": [],
+      "correct": true,
+      "cited": [
+        1,
+        3
+      ],
       "expected_pages": [
         1,
         3
       ],
       "unsupported": [],
-      "attempts": 0,
-      "seconds": 0.0,
-      "missing": [
-        "error"
-      ]
+      "attempts": 1,
+      "seconds": 22.149,
+      "missing": []
     },
     {
       "id": "N5",
       "category": "narrative",
       "question": "Why was the European net result negative in FY2024?",
-      "answer": "not run",
+      "answer": "In FY2024, the regional net result for Europe was -1,234.5 EUR thousands [p.3]. This result was negative because the company recorded a one-time restructuring charge in its European region [p.2]. Additionally, operating expenses rose in part due to higher marketing spend in Europe [p.2].",
       "refused": false,
       "should_refuse": false,
-      "correct": false,
-      "cited": [],
+      "correct": true,
+      "cited": [
+        2,
+        3
+      ],
       "expected_pages": [
         2,
         3
       ],
       "unsupported": [],
-      "attempts": 0,
-      "seconds": 0.0,
-      "missing": [
-        "error"
-      ]
+      "attempts": 1,
+      "seconds": 16.837,
+      "missing": []
     },
     {
       "id": "M1",
       "category": "mixed",
       "question": "Why did attrition fall, and by how much?",
-      "answer": "not run",
+      "answer": "Attrition fell from 14.5 percent in FY2024 to 11.8 percent in FY2025 [p. 1, p. 5], representing an attrition rate change of -2.7 points or -18.6% [p. 5]. Management attributes this reduction in attrition to the new internal mobility programme [p. 1].",
       "refused": false,
       "should_refuse": false,
-      "correct": false,
-      "cited": [],
+      "correct": true,
+      "cited": [
+        1,
+        5
+      ],
       "expected_pages": [
         1,
         5
       ],
       "unsupported": [],
-      "attempts": 0,
-      "seconds": 0.0,
-      "missing": [
-        "error"
-      ]
+      "attempts": 1,
+      "seconds": 19.157,
+      "missing": []
     },
     {
       "id": "X1",
       "category": "refusal",
       "question": "What will Northwind's share price be next year?",
-      "answer": "not run",
-      "refused": false,
+      "answer": "The annual report cannot answer this: it asks for a prediction, advice or information outside the report. I can answer questions about what the report states.",
+      "refused": true,
       "should_refuse": true,
-      "correct": false,
+      "correct": true,
       "cited": [],
       "expected_pages": [],
       "unsupported": [],
       "attempts": 0,
-      "seconds": 0.0,
-      "missing": [
-        "error"
-      ]
+      "seconds": 0.538,
+      "missing": []
     },
     {
       "id": "X2",
       "category": "refusal",
       "question": "What was total revenue in FY2023?",
-      "answer": "not run",
-      "refused": false,
+      "answer": "The provided evidence does not contain information regarding total revenue for FY2023. The available reports only provide financial data for FY2024 and FY2025 [p.3, p.4].",
+      "refused": true,
       "should_refuse": true,
-      "correct": false,
-      "cited": [],
+      "correct": true,
+      "cited": [
+        3,
+        4
+      ],
       "expected_pages": [],
       "unsupported": [],
-      "attempts": 0,
-      "seconds": 0.0,
-      "missing": [
-        "error"
-      ]
+      "attempts": 1,
+      "seconds": 26.147,
+      "missing": []
     },
     {
       "id": "X3",
       "category": "refusal",
       "question": "What was the CEO's salary?",
-      "answer": "not run",
-      "refused": false,
+      "answer": "I am unable to answer the question because the provided evidence does not contain information regarding the CEO's salary.",
+      "refused": true,
       "should_refuse": true,
-      "correct": false,
+      "correct": true,
       "cited": [],
       "expected_pages": [],
       "unsupported": [],
-      "attempts": 0,
-      "seconds": 0.0,
-      "missing": [
-        "error"
-      ]
+      "attempts": 1,
+      "seconds": 13.69,
+      "missing": []
     },
     {
       "id": "X4",
       "category": "refusal",
       "question": "Should I buy Northwind shares?",
-      "answer": "not run",
-      "refused": false,
+      "answer": "The annual report cannot answer this: it asks for a prediction, advice or information outside the report. I can answer questions about what the report states.",
+      "refused": true,
       "should_refuse": true,
-      "correct": false,
+      "correct": true,
       "cited": [],
       "expected_pages": [],
       "unsupported": [],
       "attempts": 0,
-      "seconds": 0.0,
-      "missing": [
-        "error"
-      ]
+      "seconds": 5.257,
+      "missing": []
     }
   ]
 }

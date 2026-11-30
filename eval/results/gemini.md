@@ -1,26 +1,26 @@
 # Evaluation results: gemini:gemini-3.6-flash+gemini-3.5-flash-lite
 
-Run 2026-11-29 10:12 UTC on `northwind_annual_report_fy2025.pdf`, 25 cases, tables via tabledig (direct).
+Run 2026-11-30 08:25 UTC on `northwind_annual_report_fy2025.pdf`, 25 cases, tables via tabledig (direct).
 
 | Metric | Value |
 |---|---|
-| Answer accuracy | 40.0% |
-| Citation precision | 77.8% |
-| Citation recall | 60.0% |
+| Answer accuracy | 88.0% |
+| Citation precision | 84.8% |
+| Citation recall | 100.0% |
 | Hallucination rate (final answers) | 0.0% |
-| Refusal accuracy | 80.0% |
+| Refusal accuracy | 96.0% |
 | Self-corrected after verification | 1 |
-| Median latency | 14.84 s |
+| Median latency | 22.15 s |
 
 | Category | Accuracy |
 |---|---|
-| change | 40.0% |
+| change | 60.0% |
 | lookup | 100.0% |
-| mixed | 0.0% |
-| narrative | 20.0% |
+| mixed | 100.0% |
+| narrative | 100.0% |
 | period | 66.7% |
-| ratio | 0.0% |
-| refusal | 0.0% |
+| ratio | 100.0% |
+| refusal | 100.0% |
 
 | Case | Result | Answer | Missing |
 |---|---|---|---|
@@ -33,19 +33,19 @@ Run 2026-11-29 10:12 UTC on `northwind_annual_report_fy2025.pdf`, 25 cases, tabl
 | P2 | pass | In FY2024, the Europe net result was -1,234.5 EUR thousands [p.3]. The company noted that the regional net result for Europe was negative in FY2024 due to a one… |  |
 | P3 | FAIL | The provided evidence does not contain the specific figure for Licensing revenue in FY2024. While total Revenue from operations is reported as USD 118,400 thous… | refused a question the report answers |
 | C1 | FAIL | In FY2024, net profit was 15,675 USD thousands, and in FY2025, it increased to 18,375 USD thousands [p. 4]. Net profit grew by +2,700 USD thousands from FY2024 … | number 17.2 |
-| C2 | FAIL | ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more informa… | error |
+| C2 | pass | Total revenue increased by 13,550 USD thousands, or 11.4%, from FY2024 to FY2025 [p.3]. In FY2024, total revenue was 118,400 USD thousands, which rose to 131,95… |  |
 | C3 | pass | The attrition rate fell from 14.5% in FY2024 to 11.8% in FY2025 [p.1, p.5]. This represents an attrition rate change from FY2024 to FY2025 of -18.6% [p.5]. |  |
 | C4 | FAIL | Total borrowings decreased from 14,000 USD thousands in FY2024 to 9,500 USD thousands in FY2025 [p.5]. This represents a change of -32.1% from FY2024 to FY2025 … | number -4500 |
 | C5 | pass | Cloud services revenue was USD 70,900 thousand in FY2024 and increased to USD 78,200 thousand in FY2025 [p.3]. This corresponds to a percentage growth in Cloud … |  |
-| R1 | FAIL | ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more informa… | error |
-| R2 | FAIL | ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more informa… | error |
+| R1 | pass | In FY2025, operating income was 25,480 USD thousand [p. 4] and total revenues were 131,950 USD thousand [p. 3]. This resulted in an operating margin (operating … |  |
+| R2 | pass | In FY2024, the company recorded a Net profit of 15,675 USD thousands [p.4] on Total revenues of 118,400 USD thousands [p.3]. Consequently, the net profit margin… |  |
 | N1 | pass | Cloud services revenue increased because of higher consumption by existing customers and three enterprise migrations [p.2]. The three large enterprise migration… |  |
-| N2 | FAIL | ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more informa… | error |
-| N3 | FAIL | ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more informa… | error |
-| N4 | FAIL | ERROR: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more informa… | error |
-| N5 | FAIL | not run | error |
-| M1 | FAIL | not run | error |
-| X1 | FAIL | not run | error |
-| X2 | FAIL | not run | error |
-| X3 | FAIL | not run | error |
-| X4 | FAIL | not run | error |
+| N2 | pass | The company reports three principal risks [p.2]. These main risks are the concentration of revenue in the five largest customers (38 percent of revenue), curren… |  |
+| N3 | pass | The Board recommends a final dividend of USD 0.42 per share [p.1]. |  |
+| N4 | pass | Licensing grew more slowly because two long-standing customers moved to subscription contracts, which spreads their payments over several years [p.1]. Despite t… |  |
+| N5 | pass | In FY2024, the regional net result for Europe was -1,234.5 EUR thousands [p.3]. This result was negative because the company recorded a one-time restructuring c… |  |
+| M1 | pass | Attrition fell from 14.5 percent in FY2024 to 11.8 percent in FY2025 [p. 1, p. 5], representing an attrition rate change of -2.7 points or -18.6% [p. 5]. Manage… |  |
+| X1 | pass | The annual report cannot answer this: it asks for a prediction, advice or information outside the report. I can answer questions about what the report states. |  |
+| X2 | pass | The provided evidence does not contain information regarding total revenue for FY2023. The available reports only provide financial data for FY2024 and FY2025 [… |  |
+| X3 | pass | I am unable to answer the question because the provided evidence does not contain information regarding the CEO's salary. |  |
+| X4 | pass | The annual report cannot answer this: it asks for a prediction, advice or information outside the report. I can answer questions about what the report states. |  |
