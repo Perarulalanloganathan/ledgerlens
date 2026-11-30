@@ -19,6 +19,10 @@ Return JSON with exactly these keys:
 Rules:
 - "out_of_scope" means the report cannot answer it: predictions, share-price forecasts, investment advice,
   or facts about other companies. Leave the other lists empty in that case.
+- For "how much did X change / grow / fall" questions, request BOTH a "difference" and a "growth_pct"
+  computation (same a and b), so the answer can state the absolute and the percentage change.
+- A metric that is split into segments or products (for example revenue by line of business) is still
+  a table lookup: list the segment name as the metric and the parent metric in aliases.
 - Never invent numbers. Never compute anything yourself.
 """
 
