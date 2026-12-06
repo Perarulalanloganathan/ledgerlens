@@ -1,19 +1,19 @@
 {
   "summary": {
     "cases": 25,
-    "answer_accuracy": 88.0,
-    "citation_precision": 84.8,
+    "answer_accuracy": 100.0,
+    "citation_precision": 85.3,
     "citation_recall": 100.0,
     "hallucination_rate": 0.0,
-    "refusal_accuracy": 96.0,
+    "refusal_accuracy": 100.0,
     "self_corrected": 1,
-    "median_seconds": 22.15,
+    "median_seconds": 21.4,
     "by_category": {
-      "change": 60.0,
+      "change": 100.0,
       "lookup": 100.0,
       "mixed": 100.0,
       "narrative": 100.0,
-      "period": 66.7,
+      "period": 100.0,
       "ratio": 100.0,
       "refusal": 100.0
     },
@@ -21,12 +21,12 @@
     "llm": "gemini:gemini-3.6-flash+gemini-3.5-flash-lite",
     "table_backend": "direct",
     "usage": {
-      "calls": 22,
-      "input_tokens": 14956,
-      "output_tokens": 2994
+      "calls": 6,
+      "input_tokens": 4426,
+      "output_tokens": 1109
     },
     "report": "northwind_annual_report_fy2025.pdf",
-    "run_at": "2026-11-30 08:25 UTC"
+    "run_at": "2026-12-06 07:06 UTC"
   },
   "cases": [
     {
@@ -171,31 +171,29 @@
       "id": "P3",
       "category": "period",
       "question": "What was Licensing revenue in FY2024?",
-      "answer": "The provided evidence does not contain the specific figure for Licensing revenue in FY2024. While total Revenue from operations is reported as USD 118,400 thousand for FY2024 [p.4], a separate breakdown for Licensing revenue is not provided.",
-      "refused": true,
+      "answer": "According to the segment information, Licensing revenue in FY2024 was USD 47,500 thousand [p.3]. Total revenues for the segment during FY2024 amounted to USD 118,400 thousand [p.3].",
+      "refused": false,
       "should_refuse": false,
-      "correct": false,
+      "correct": true,
       "cited": [
-        4
+        3
       ],
       "expected_pages": [
         3
       ],
       "unsupported": [],
       "attempts": 1,
-      "seconds": 65.434,
-      "missing": [
-        "refused a question the report answers"
-      ]
+      "seconds": 21.4,
+      "missing": []
     },
     {
       "id": "C1",
       "category": "change",
       "question": "How much did net profit grow from FY2024 to FY2025?",
-      "answer": "In FY2024, net profit was 15,675 USD thousands, and in FY2025, it increased to 18,375 USD thousands [p. 4]. Net profit grew by +2,700 USD thousands from FY2024 to FY2025 [p. 4].",
+      "answer": "Net profit grew from 15,675 USD thousands in FY2024 to 18,375 USD thousands in FY2025 [p. 4]. The net profit change from FY2024 to FY2025 was +2,700 USD thousands [p. 4], which corresponds to a growth of +17.2% [p. 4].",
       "refused": false,
       "should_refuse": false,
-      "correct": false,
+      "correct": true,
       "cited": [
         4
       ],
@@ -204,10 +202,8 @@
       ],
       "unsupported": [],
       "attempts": 1,
-      "seconds": 31.432,
-      "missing": [
-        "number 17.2"
-      ]
+      "seconds": 19.271,
+      "missing": []
     },
     {
       "id": "C2",
@@ -255,10 +251,10 @@
       "id": "C4",
       "category": "change",
       "question": "How did total borrowings change between FY2024 and FY2025?",
-      "answer": "Total borrowings decreased from 14,000 USD thousands in FY2024 to 9,500 USD thousands in FY2025 [p.5]. This represents a change of -32.1% from FY2024 to FY2025 [p.5].",
+      "answer": "In USD thousands, total borrowings decreased from 14,000 in FY2024 to 9,500 in FY2025 [p. 5]. This represents a change of -4,500 [p. 5], or a decrease of -32.1% [p. 5].",
       "refused": false,
       "should_refuse": false,
-      "correct": false,
+      "correct": true,
       "cited": [
         5
       ],
@@ -267,10 +263,8 @@
       ],
       "unsupported": [],
       "attempts": 1,
-      "seconds": 17.033,
-      "missing": [
-        "number -4500"
-      ]
+      "seconds": 17.329,
+      "missing": []
     },
     {
       "id": "C5",

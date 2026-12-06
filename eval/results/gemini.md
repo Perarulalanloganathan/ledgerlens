@@ -1,24 +1,24 @@
 # Evaluation results: gemini:gemini-3.6-flash+gemini-3.5-flash-lite
 
-Run 2026-11-30 08:25 UTC on `northwind_annual_report_fy2025.pdf`, 25 cases, tables via tabledig (direct).
+Run 2026-12-06 07:06 UTC on `northwind_annual_report_fy2025.pdf`, 25 cases, tables via tabledig (direct).
 
 | Metric | Value |
 |---|---|
-| Answer accuracy | 88.0% |
-| Citation precision | 84.8% |
+| Answer accuracy | 100.0% |
+| Citation precision | 85.3% |
 | Citation recall | 100.0% |
 | Hallucination rate (final answers) | 0.0% |
-| Refusal accuracy | 96.0% |
+| Refusal accuracy | 100.0% |
 | Self-corrected after verification | 1 |
-| Median latency | 22.15 s |
+| Median latency | 21.4 s |
 
 | Category | Accuracy |
 |---|---|
-| change | 60.0% |
+| change | 100.0% |
 | lookup | 100.0% |
 | mixed | 100.0% |
 | narrative | 100.0% |
-| period | 66.7% |
+| period | 100.0% |
 | ratio | 100.0% |
 | refusal | 100.0% |
 
@@ -31,11 +31,11 @@ Run 2026-11-30 08:25 UTC on `northwind_annual_report_fy2025.pdf`, 25 cases, tabl
 | L5 | pass | In FY2025, total borrowings were 9,500 USD thousands [p.5]. In FY2024, total borrowings were 14,000 USD thousands [p.5]. |  |
 | P1 | pass | In FY2024, operating income was 22,115 USD thousands [p.4]. This amount is reported in the consolidated statement of profit and loss [p.4]. |  |
 | P2 | pass | In FY2024, the Europe net result was -1,234.5 EUR thousands [p.3]. The company noted that the regional net result for Europe was negative in FY2024 due to a one… |  |
-| P3 | FAIL | The provided evidence does not contain the specific figure for Licensing revenue in FY2024. While total Revenue from operations is reported as USD 118,400 thous… | refused a question the report answers |
-| C1 | FAIL | In FY2024, net profit was 15,675 USD thousands, and in FY2025, it increased to 18,375 USD thousands [p. 4]. Net profit grew by +2,700 USD thousands from FY2024 … | number 17.2 |
+| P3 | pass | According to the segment information, Licensing revenue in FY2024 was USD 47,500 thousand [p.3]. Total revenues for the segment during FY2024 amounted to USD 11… |  |
+| C1 | pass | Net profit grew from 15,675 USD thousands in FY2024 to 18,375 USD thousands in FY2025 [p. 4]. The net profit change from FY2024 to FY2025 was +2,700 USD thousan… |  |
 | C2 | pass | Total revenue increased by 13,550 USD thousands, or 11.4%, from FY2024 to FY2025 [p.3]. In FY2024, total revenue was 118,400 USD thousands, which rose to 131,95… |  |
 | C3 | pass | The attrition rate fell from 14.5% in FY2024 to 11.8% in FY2025 [p.1, p.5]. This represents an attrition rate change from FY2024 to FY2025 of -18.6% [p.5]. |  |
-| C4 | FAIL | Total borrowings decreased from 14,000 USD thousands in FY2024 to 9,500 USD thousands in FY2025 [p.5]. This represents a change of -32.1% from FY2024 to FY2025 … | number -4500 |
+| C4 | pass | In USD thousands, total borrowings decreased from 14,000 in FY2024 to 9,500 in FY2025 [p. 5]. This represents a change of -4,500 [p. 5], or a decrease of -32.1%… |  |
 | C5 | pass | Cloud services revenue was USD 70,900 thousand in FY2024 and increased to USD 78,200 thousand in FY2025 [p.3]. This corresponds to a percentage growth in Cloud … |  |
 | R1 | pass | In FY2025, operating income was 25,480 USD thousand [p. 4] and total revenues were 131,950 USD thousand [p. 3]. This resulted in an operating margin (operating … |  |
 | R2 | pass | In FY2024, the company recorded a Net profit of 15,675 USD thousands [p.4] on Total revenues of 118,400 USD thousands [p.3]. Consequently, the net profit margin… |  |
