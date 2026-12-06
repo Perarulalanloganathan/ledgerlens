@@ -51,7 +51,7 @@ jobs:
         run: python eval/probe_models.py
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      - run: ledgerlens --llm gemini eval --resume
+      - run: ledgerlens --llm gemini eval --resume --rerun-failed
         if: inputs.task != 'probe'
         timeout-minutes: 45
         env:

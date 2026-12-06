@@ -100,7 +100,7 @@ def summarize(scores: list[CaseScore]) -> dict:
 
 
 def run(questions: str | Path, agent: Agent | None = None, out_dir: str | Path = "eval/results",
-        resume: bool = False) -> dict:
+        resume: bool = False, rerun_failed: bool = False) -> dict:
     questions = Path(questions)
     spec = yaml.safe_load(questions.read_text())
     report = questions.parent / spec["report"]
@@ -111,7 +111,7 @@ def run(questions: str | Path, agent: Agent | None = None, out_dir: str | Path =
     prev_file = out / f"{tag}.json"
     if resume and prev_file.exists():
         for d in json.loads(prev_file.read_text())["cases"]:
-            if d["missing"] != ["error"]:
+            if d["missing"] != ["error"] and (d["correct"] or not rerun_failed):
                 previous[d["id"]] = CaseScore(**d)
         print(f"Resuming: {len(previous)} completed cases kept from {prev_file}", flush=True)
     scores = []
