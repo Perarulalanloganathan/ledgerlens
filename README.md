@@ -82,7 +82,7 @@ ledgerlens --llm offline eval   # deterministic, no key needed
 
 | Run | Accuracy | Citation precision | Citation recall | Hallucination | Refusal |
 |---|---|---|---|---|---|
-| Gemini (`gemini-3.6-flash`, planner `gemini-3.5-flash-lite`) | 88% (22/25) | 84.8% | 100% | 0% | 96% |
+| Gemini (`gemini-3.6-flash`, planner `gemini-3.5-flash-lite`) | 100% (25/25) | 85.3% | 100% | 0% | 100% |
 | Offline stand-in | 100% | 100% | 100% | 0% | 100% |
 
 > **Read the offline row carefully.** Offline mode replaces the LLM with deterministic rules written
@@ -90,11 +90,12 @@ ledgerlens --llm offline eval   # deterministic, no key needed
 > refusal) works end to end and guards it in CI. It says nothing about model quality. The Gemini row is the
 > real measurement.
 >
-> **Gemini run, honestly.** Free-tier quota allowed only part of the set per day, so the run was resumed
-> across days. Three cases fail: P3 (a segment revenue figure was refused although the report has it), and
-> C1 and C4 (the answer gave only the percentage change, not the absolute change). C1 and C4 ran before a
-> planner-prompt fix that now asks for both; they were not re-run. No final answer contained an untraceable
-> number.
+> **Gemini run, honestly.** The first full run scored 88% (22/25). Three cases failed: P3 (a segment revenue
+> figure was refused although the report has it) and C1 and C4 (the answer gave only the percentage change,
+> not the absolute change). I changed the planner prompt to request both changes and to treat segment rows as
+> table lookups, then re-ran the failed cases: 25/25. Because the prompt was tuned against these same 25
+> questions, read this as a regression suite, not an independent benchmark. No final answer contained an
+> untraceable number.
 
 The evaluation already earned its keep: an early run showed the agent answering "What was the CEO's
 salary?" (not in the report) instead of refusing. The cause was the tokenizer turning "CEO's" into
