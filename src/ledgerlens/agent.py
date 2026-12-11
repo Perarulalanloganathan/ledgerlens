@@ -156,13 +156,16 @@ class Agent:
             v = state.get("verdict") or {}
             if v.get("unsupported_numbers"):
                 why = "my draft contained figures I could not trace to the report"
+            elif v.get("misattributed"):
+                why = "my draft attached figures to the wrong metric, period or direction"
             elif v.get("bad_citations") or v.get("missing_citation"):
                 why = "my draft could not be tied to the right pages of the report"
             else:
                 why = "no supporting evidence was found"
             text = f"I could not produce an answer that is fully supported by the report ({why}), so I am not giving one."
         return {"answer": text, "refused": True,
-                "verdict": {"ok": True, "unsupported_numbers": [], "bad_citations": [], "missing_citation": False},
+                "verdict": {"ok": True, "unsupported_numbers": [], "bad_citations": [], "missing_citation": False,
+                            "misattributed": []},
                 "trace": self._log(state, "refuse", t0)}
 
     # ------------------------------------------------------------------ graph
