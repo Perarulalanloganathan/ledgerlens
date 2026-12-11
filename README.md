@@ -55,7 +55,7 @@ flowchart LR
 | **gather** | tabledig finds the rows and returns each value with page, column, match score, a check that totals add up, and a confidence figure. Narrative passages come from BM25 fused with Gemini embeddings. | Tables need exact extraction; prose needs semantic search. |
 | **compute** | Growth, differences and margins are calculated in Python from the extracted values. | Removes the most common source of numeric errors. |
 | **answer** | The LLM writes two to five sentences from the evidence only, with `[p.N]` after each claim. | Grounded generation with explicit provenance. |
-| **verify** | Every number in the draft must match a table value, a computed result or a number in a retrieved passage; every cited page must be one the evidence came from. | Catches hallucinated figures and wrong citations before the user sees them. |
+| **verify** | Every number in the draft must match a table value, a computed result or a number in a retrieved passage; every cited page must be one the evidence came from. Then, claim by claim, a table or computed figure must sit in a sentence that names its row, next to its own period, pointing the right way (rose or fell), with a unit the report states. | Catches hallucinated figures, wrong citations, and real numbers attached to the wrong metric or year. |
 | **retry / refuse** | A failed draft goes back to the LLM once with specific feedback. A second failure produces a refusal that does not repeat the bad figure. | Prefer "I can't support this" over a confident error. |
 
 ## Evaluation
@@ -112,7 +112,7 @@ ledgerlens ask eval/northwind_annual_report_fy2025.pdf "What was the operating m
 ledgerlens ask your_report.pdf "Why did revenue grow?" --json   # full trace, evidence and verdict
 streamlit run app/streamlit_app.py                               # demo UI
 uvicorn ledgerlens.api:app --port 8000                           # HTTP API
-pytest -q                                                        # 22 tests, no key needed
+pytest -q                                                        # 35 tests, no key needed
 ```
 
 ### Using tabledig over MCP
@@ -188,8 +188,16 @@ tests/          unit, behaviour and evaluation tests
 
 - The sample report is fictional and small. Real reports are longer and messier; add your own cases to
   `eval/questions.yaml` and run the evaluation on them.
-- The verifier checks that figures are traceable, not that the sentence around them is the right
-  interpretation. A correct number in a misleading sentence would pass.
+- The verifier checks that each figure is traceable and tied to the right row, period, direction and unit,
+  not that the sentence around it is a fair interpretation. A correct number in a misleading sentence
+  (for example selective framing) would pass. The binding check is deliberately conservative: when a
+  sentence gives no clear period for a figure ("from FY2024 to FY2025, profit rose from 15,675 to 18,375"),
+  it is not guessed at, so a swap in that phrasing is not caught. Numbers that appear in retrieved prose
+  are checked for existence only.
+- **No independent test on a real report yet.** All 25 cases use one small fictional report and the planner
+  prompt was tuned against them. A held-out set on a real public annual report is the next step: put the
+  PDF and a `questions.yaml` (same format, hand-checked against the PDF, written before running anything)
+  in a new folder and run `ledgerlens eval --questions eval/<folder>/questions.yaml --out eval/<folder>/results`.
 - Charts and images inside PDFs are not read.
 
 ## Related
